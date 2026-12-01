@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123b66"><title>Cadastro de Motoristas</title>
+<style>
+:root{--blue:#123b66;--blue2:#1d5b91;--bg:#f3f6fa;--text:#1d2939}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;padding:32px 18px;text-align:center}
+header h1{margin:0 0 8px;font-size:27px}header p{margin:0;opacity:.92}
+main{width:min(720px,calc(100% - 28px));margin:26px auto 44px}
+form,.notice{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:24px;box-shadow:0 8px 26px #10284612}
+h2{color:var(--blue);font-size:18px;margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid #e8edf3}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:flex;flex-direction:column;gap:7px;margin-bottom:15px}.full{grid-column:1/-1}
+label{font-size:13px;font-weight:700}input,select{width:100%;padding:12px 13px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;background:#fff;color:var(--text)}
+input:focus,select:focus{outline:2px solid #9ac5eb;border-color:var(--blue2)}
+.hint{color:#64748b;font-size:12px;line-height:1.5;margin:0 0 18px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.5;margin:18px 0}.consent input{width:auto;margin-top:3px}
+button{width:100%;border:0;border-radius:9px;padding:14px;color:#fff;background:var(--blue);font-size:16px;font-weight:700;cursor:pointer}
+.notice{margin-top:16px;font-size:12px;color:#526174;line-height:1.55;box-shadow:none}footer{text-align:center;color:#64748b;font-size:12px;padding:0 15px 25px}
+.done{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:32px 24px;box-shadow:0 8px 26px #10284612;text-align:center}
+.done[hidden]{display:none}
+.done .ok{width:64px;height:64px;border-radius:50%;background:#e7f6ec;color:#1a7f45;font-size:34px;line-height:64px;margin:0 auto 16px}
+.done h2{border:0;margin:0 0 10px;padding:0;font-size:22px}
+.done p{margin:0 0 10px;line-height:1.55;font-size:15px}
+.done .status{display:inline-block;background:#eaf2fb;color:var(--blue);font-weight:700;font-size:14px;border-radius:999px;padding:8px 16px;margin:6px 0 16px}
+.done button{width:auto;padding:12px 22px;background:#fff;color:var(--blue);border:1px solid var(--blue)}
+button[disabled]{opacity:.65;cursor:wait}
+.erro{color:#b42318;font-size:13px;margin:12px 0 0;text-align:center}.erro[hidden]{display:none}
+@media(max-width:560px){.grid{grid-template-columns:1fr;gap:0}form{padding:19px}header h1{font-size:23px}}
+</style></head>
+<body>
+<header><h1>Cadastro de Motoristas</h1><p>Preencha seus dados para análise e contato da equipe.</p></header>
+<main>
+<form id="cadastro">
+<h2>Dados do motorista</h2>
+<div class="grid">
+<div class="field full"><label for="nome">Nome completo *</label><input id="nome" name="nome" autocomplete="name" required></div>
+<div class="field"><label for="cpf">CPF *</label><input id="cpf" name="cpf" inputmode="numeric" placeholder="000.000.000-00" required></div>
+<div class="field"><label for="telefone">WhatsApp *</label><input id="telefone" name="telefone" type="tel" autocomplete="tel" placeholder="(00) 00000-0000" required></div>
+<div class="field"><label for="cnh">Categoria da CNH *</label><select id="cnh" name="cnh" required><option value="">Selecione</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>AB</option><option>AC</option><option>AD</option><option>AE</option></select></div>
+<div class="field"><label for="veiculo">Tipo de veículo</label><select id="veiculo" name="veiculo"><option value="">Selecione</option><option>Truck</option><option>Bitruck</option><option>Carreta</option><option>Carreta LS</option><option>Baú</option><option>Graneleiro</option><option>Caçamba</option><option>Outro</option></select></div>
+<div class="field"><label for="ano">Ano do veículo</label><input id="ano" name="ano" type="number" min="1980" max="2035" placeholder="Ex.: 2022"></div>
+<div class="field"><label for="placa">Placa do veículo</label><input id="placa" name="placa" placeholder="ABC1D23"></div>
+</div>
+<h2 style="margin-top:22px">Dados bancários para pagamento de frete</h2>
+<p class="hint">Informe uma conta bancária de sua titularidade. Nunca informe senha, token, código de acesso ou código de segurança do cartão.</p>
+<div class="grid">
+<div class="field full"><label for="titular">Nome do titular da conta *</label><input id="titular" name="titular" autocomplete="name" required></div>
+<div class="field"><label for="banco">Banco *</label><input id="banco" name="banco" placeholder="Nome ou código do banco" required></div>
+<div class="field"><label for="tipo">Tipo de conta *</label><select id="tipo" name="tipo" required><option value="">Selecione</option><option>Conta corrente</option><option>Conta poupança</option><option>Conta de pagamento</option></select></div>
+<div class="field"><label for="agencia">Agência *</label><input id="agencia" name="agencia" inputmode="numeric" required></div>
+<div class="field"><label for="conta">Número da conta *</label><input id="conta" name="conta" inputmode="numeric" required></div>
+<div class="field"><label for="digito">Dígito da conta</label><input id="digito" name="digito" maxlength="2"></div>
+<div class="field"><label for="pix">Chave Pix (opcional)</label><input id="pix" name="pix"></div>
+</div>
+<label class="consent"><input type="checkbox" id="consentimento" required><span>Autorizo o uso dos dados informados para cadastro, contato e processamento de pagamentos relacionados aos fretes, conforme a política de privacidade da empresa. *</span></label>
+<button type="submit" id="enviar">Enviar cadastro</button>
+<p class="erro" id="erro" role="alert" hidden></p>
+</form>
+<section class="done" id="sucesso" hidden aria-live="polite" tabindex="-1">
+<div class="ok" aria-hidden="true">✓</div>
+<h2>Cadastro concluído</h2>
+<p id="msg-nome"></p>
+<div class="status">Em análise pela central</div>
+<p>Recebemos seus dados e nossa central está analisando o cadastro. Se precisarmos de algo mais, entraremos em contato pelo WhatsApp informado.</p>
+<button type="button" id="novo">Fazer novo cadastro</button>
+</section>
+<div class="notice"><strong>Importante:</strong> esta página é somente a interface do formulário. O GitHub Pages não recebe nem armazena respostas. Antes de divulgar o link, conecte o formulário a um servidor ou serviço confiável, com acesso restrito e transmissão segura (HTTPS). Não publique dados bancários em repositórios ou planilhas abertas.</div>
+</main><footer>Cadastro de motoristas • Preencha somente os dados solicitados.</footer>
+<script>
+// Para receber os cadastros de verdade, coloque aqui o endereço (HTTPS) do seu servidor ou serviço de formulário.
+// Enquanto estiver vazio, a página só mostra a confirmação e NÃO envia nem guarda nenhum dado.
+var ENDPOINT='';
+var form=document.getElementById('cadastro'),ok=document.getElementById('sucesso'),erro=document.getElementById('erro'),btn=document.getElementById('enviar');
+function mostrarSucesso(nome){
+  var primeiro=(nome||'').trim().split(/\s+/)[0];
+  document.getElementById('msg-nome').textContent=primeiro?('Obrigado, '+primeiro+'!'):'Obrigado!';
+  form.hidden=true;ok.hidden=false;window.scrollTo({top:0,behavior:'smooth'});ok.focus({preventScroll:true});
+}
+form.addEventListener('submit',function(e){
+  e.preventDefault();erro.hidden=true;
+  var dados={};new FormData(form).forEach(function(v,k){dados[k]=v;});
+  if(!ENDPOINT){mostrarSucesso(dados.nome);return;}
+  btn.disabled=true;btn.textContent='Enviando...';
+  fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(dados)})
+    .then(function(r){if(!r.ok)throw new Error('http '+r.status);mostrarSucesso(dados.nome);})
+    .catch(function(){erro.textContent='Não foi possível enviar o cadastro. Verifique sua conexão e tente novamente.';erro.hidden=false;})
+    .then(function(){btn.disabled=false;btn.textContent='Enviar cadastro';});
+});
+document.getElementById('novo').addEventListener('click',function(){form.reset();ok.hidden=true;form.hidden=false;window.scrollTo({top:0,behavior:'smooth'});});
+</script></body></html>
