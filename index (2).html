@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#facc15">
+<title>Ativação do aplicativo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:linear-gradient(160deg,#fff 0%,#fff 58%,#fff5c7 100%);font-family:Arial,sans-serif;color:#242424;padding:24px;border-top:8px solid #facc15}.card{width:min(100%,430px);text-align:center;padding:36px 24px;background:white;border:1px solid #eee;border-radius:24px;box-shadow:0 12px 45px #69520012}.symbol{width:76px;height:76px;margin:0 auto 24px;display:grid;place-items:center;background:#facc15;border-radius:24px;color:#382e00}.symbol svg{width:40px;height:40px}h1{font-size:25px;margin:0 0 12px}p{font-size:15px;line-height:1.55;color:#666;margin:0 0 25px}.label{font-size:12px;letter-spacing:1.3px;text-transform:uppercase;color:#666;font-weight:bold;margin-bottom:12px}.timer{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:start;gap:5px}.unit{background:#fff8d8;border:1px solid #f5e6a3;border-radius:12px;padding:14px 3px 10px;min-width:0}.digits{font-size:clamp(27px,8vw,38px);font-weight:700;font-variant-numeric:tabular-nums;display:block}.unit small{font-size:11px;color:#655a33}.colon{font-size:26px;font-weight:bold;padding-top:18px;color:#8b7515}.bar{height:8px;border-radius:20px;background:#f1f1f1;overflow:hidden;margin-top:24px}.fill{height:100%;width:0;background:#facc15;border-radius:20px}.status{font-size:14px;margin-top:16px;font-weight:bold;color:#695600}.note{font-size:12px;color:#777;margin:24px 0 0} @media(max-width:340px){body{padding:12px}.card{padding:28px 14px}}
+[hidden]{display:none!important}.activate{width:100%;border:0;border-radius:12px;background:#facc15;color:#242424;padding:16px 20px;font:700 16px Arial,sans-serif;cursor:pointer;transition:background .2s,transform .2s}.activate:hover{background:#edbd0b}.activate:active{transform:scale(.98)}.activate:focus-visible{outline:3px solid #665000;outline-offset:4px}
+</style>
+</head>
+<body>
+<main class="card" id="welcome">
+<div class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 10-12h-7l1-8Z"/></svg></div>
+<h1>Ativação</h1>
+<p>Clique no botão abaixo para iniciar o prazo de ativação de 48 horas.</p>
+<button class="activate" id="activate" type="button">Ativar</button>
+<p class="note">Demonstração local de ativação.</p>
+</main>
+<main class="card" id="waiting" hidden>
+<div class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+<h1 id="title">Ativação em andamento</h1>
+<p id="description">Daqui a 48 horas, sua ativação será concluída e o processo de entrega do seu produto terá continuidade.</p>
+<div class="label">Tempo restante</div>
+<div class="timer" role="timer" aria-live="off">
+<div class="unit"><span class="digits" id="hours">48</span><small>Horas</small></div><span class="colon" aria-hidden="true">:</span>
+<div class="unit"><span class="digits" id="minutes">00</span><small>Minutos</small></div><span class="colon" aria-hidden="true">:</span>
+<div class="unit"><span class="digits" id="seconds">00</span><small>Segundos</small></div>
+</div>
+<div class="bar" role="progressbar" id="progress" aria-label="Tempo decorrido" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="fill" id="fill"></div></div>
+<div class="status" id="status" aria-live="polite">Aguardando conclusão do prazo</div>
+<p class="note">Temporizador local de demonstração. Não realiza ativação de serviços nem confirma entregas reais.</p>
+</main>
+<script>
+const duration=48*60*60*1000,key='ativacao_demo_inicio_manual_48h_v2';
+const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,'0');
+let start=null,interval=null;
+function render(){
+ const remaining=Math.min(duration,Math.max(0,start+duration-Date.now()));
+ const total=Math.ceil(remaining/1000);
+ $('hours').textContent=pad(Math.floor(total/3600));
+ $('minutes').textContent=pad(Math.floor(total%3600/60));
+ $('seconds').textContent=pad(total%60);
+ const percent=100*(1-remaining/duration);
+ $('fill').style.width=percent+'%';
+ $('progress').setAttribute('aria-valuenow',Math.floor(percent));
+ if(remaining===0){$('title').textContent='Prazo concluído';$('description').textContent='O temporizador de 48 horas chegou ao fim.';$('status').textContent='Contagem finalizada';}
+ return remaining;
+}
+function showWaiting(){
+ $('welcome').hidden=true;$('waiting').hidden=false;
+ if(render()>0&&interval===null){interval=setInterval(()=>{if(render()===0){clearInterval(interval);interval=null;}},250);}
+}
+$('activate').addEventListener('click',()=>{
+ if(start!==null)return;
+ start=Date.now();
+ try{localStorage.setItem(key,String(start));}catch(e){}
+ showWaiting();
+});
+try{const stored=localStorage.getItem(key);const saved=Number(stored);if(stored!==null&&Number.isFinite(saved)&&saved>0){start=saved;showWaiting();}}catch(e){}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&start!==null)render();});
+</script>
+</body>
+</html>
