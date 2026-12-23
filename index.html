@@ -1,21 +1,27 @@
 <!DOCTYPE html>
-
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cadastro de Fornecedores | Portal de Parcerias</title>
-  <style>
-    :root {
-      --azul: #1675f2;
-      --fundo: #080e1b;
-      --card: #111d31;
-      --borda: #293952;
-      --texto: #f4f7ff;
-      --cinza: #a7b5ca;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal de Fornecedores</title>
 
-* { box-sizing: border-box; }
+<style>
+:root {
+  --azul: #1675f2;
+  --fundo: #080e1b;
+  --card: #111d31;
+  --borda: #293952;
+  --texto: #f4f7ff;
+  --cinza: #a7b5ca;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   margin: 0;
@@ -26,95 +32,116 @@ body {
 }
 
 header {
-  border-bottom: 1px solid var(--borda);
-  padding: 20px 7%;
+  padding: 22px 7%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 15px;
+  border-bottom: 1px solid var(--borda);
 }
 
 .logo {
-  font-size: 19px;
+  font-size: 20px;
   font-weight: 800;
-  letter-spacing: .4px;
 }
 
-.logo span { color: var(--azul); }
+.logo span {
+  color: var(--azul);
+}
 
 .tag {
   color: var(--cinza);
   font-size: 12px;
-  text-align: right;
 }
 
 .hero {
-  padding: 80px 7% 60px;
   text-align: center;
+  padding: 85px 20px;
   background: radial-gradient(
     ellipse at top,
-    #17355f 0%,
-    #080e1b 68%
+    #11294b,
+    #080e1b 75%
   );
 }
 
 .pill {
   display: inline-block;
-  border: 1px solid #3569a7;
-  background: #102745;
-  color: #91c2ff;
-  border-radius: 50px;
-  padding: 7px 17px;
+  color: #83baff;
+  border: 1px solid #264d80;
+  background: #102440;
+  border-radius: 30px;
+  padding: 8px 20px;
   font-size: 12px;
-  font-weight: bold;
   letter-spacing: 1px;
 }
 
-h1 {
-  font-size: clamp(32px, 5vw, 54px);
-  line-height: 1.12;
-  max-width: 800px;
-  margin: 24px auto;
+.hero h1 {
+  max-width: 850px;
+  margin: 25px auto;
+  font-size: clamp(32px, 5vw, 57px);
+  line-height: 1.15;
 }
 
-h1 span { color: #4194ff; }
+.hero h1 span {
+  color: #398cff;
+  display: block;
+}
 
 .hero p {
-  max-width: 640px;
-  margin: auto;
+  max-width: 630px;
+  margin: 20px auto;
   color: var(--cinza);
-  font-size: 16px;
+  font-size: 17px;
+}
+
+.acoes {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  max-width: 330px;
+  margin: 35px auto 0;
 }
 
 .btn {
-  display: inline-block;
+  display: block;
+  width: 100%;
+  padding: 16px 20px;
   background: var(--azul);
   color: white;
-  padding: 15px 30px;
-  border-radius: 9px;
+  border: 1px solid var(--azul);
+  border-radius: 10px;
   font-size: 15px;
   font-weight: bold;
-  text-decoration: none;
-  border: none;
   cursor: pointer;
+  text-align: center;
+  text-decoration: none;
   transition: .2s;
+  font-family: inherit;
 }
 
-.btn:hover { background: #348cff; }
-.btn:disabled { opacity: .6; cursor: wait; }
+.btn:hover {
+  background: #348cff;
+}
 
-.hero .btn { margin-top: 30px; }
+.btn-secundario {
+  background: transparent;
+  border: 1px solid #398cff;
+  color: #d1e5ff;
+}
+
+.btn-secundario:hover {
+  background: #15355f;
+}
 
 .container {
-  max-width: 1060px;
-  padding: 60px 20px;
+  max-width: 1050px;
+  padding: 45px 20px;
   margin: auto;
 }
 
 .section-title {
   text-align: center;
-  font-size: 29px;
-  margin-bottom: 12px;
+  font-size: 30px;
+  margin-bottom: 8px;
 }
 
 .subtitle {
@@ -126,101 +153,86 @@ h1 span { color: #4194ff; }
 .cards {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+  gap: 20px;
 }
 
-.card, .form-box {
+.card {
   background: var(--card);
   border: 1px solid var(--borda);
-  border-radius: 14px;
-  padding: 25px;
+  padding: 28px;
+  border-radius: 16px;
 }
 
-.card .number {
-  color: #61a6ff;
-  font-size: 24px;
+.card p {
+  color: var(--cinza);
+  font-size: 15px;
+}
+
+.number {
+  color: #54a0ff;
+  font-size: 28px;
   font-weight: bold;
 }
-
-.card h3 { margin-bottom: 8px; }
-.card p { color: var(--cinza); font-size: 14px; }
 
 .form-box {
   max-width: 850px;
   margin: auto;
-  padding: 35px;
+  background: var(--card);
+  border: 1px solid var(--borda);
+  padding: 38px;
+  border-radius: 18px;
 }
 
-.form-box h2 { margin-top: 0; }
+.form-box h2 {
+  margin-top: 0;
+}
 
 .form-intro {
   color: var(--cinza);
-  font-size: 14px;
   margin-bottom: 25px;
-}
-
-.bloco {
-  font-size: 18px;
-  margin: 32px 0 6px;
-  padding-top: 24px;
-  border-top: 1px solid var(--borda);
-}
-
-.hint {
-  color: var(--cinza);
-  font-size: 12px;
-  margin: 0 0 18px;
 }
 
 .grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 18px;
+  gap: 0 20px;
 }
 
-.field { margin-bottom: 18px; }
+.field {
+  margin-bottom: 20px;
+}
 
 label {
   display: block;
-  font-size: 13px;
-  font-weight: bold;
+  font-size: 14px;
+  font-weight: 600;
   margin-bottom: 7px;
 }
 
-input, select, textarea {
+input,
+select,
+textarea {
   width: 100%;
-  background: #091324;
-  border: 1px solid #34435b;
-  border-radius: 8px;
+  padding: 15px;
+  background: #0a1425;
+  border: 1px solid #32445e;
+  border-radius: 9px;
   color: white;
-  padding: 13px;
-  font-family: inherit;
-  font-size: 14px;
+  font-size: 16px;
   outline: none;
+  font-family: inherit;
 }
 
-input:focus, select:focus, textarea:focus {
-  border-color: #4596ff;
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #398cff;
+  box-shadow: 0 0 0 3px #1675f225;
 }
 
-input::placeholder, textarea::placeholder {
-  color: #8291a8;
-}
-
-input[type="file"] {
-  padding: 10px;
-  cursor: pointer;
-}
-
-input[type="file"]::file-selector-button {
-  background: var(--azul);
-  color: white;
-  border: 0;
-  border-radius: 6px;
-  padding: 8px 14px;
-  margin-right: 12px;
-  font-weight: bold;
-  cursor: pointer;
+input::placeholder,
+textarea::placeholder {
+  color: #7d90ad;
 }
 
 textarea {
@@ -228,534 +240,816 @@ textarea {
   min-height: 120px;
 }
 
-.required { color: #74b3ff; }
+.required {
+  color: #58a2ff;
+}
 
-.privacy {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
+dialog {
+  width: min(430px, 92vw);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--card);
+  color: white;
+  border: 1px solid #304663;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 20px 90px #0009;
+}
+
+dialog::backdrop {
+  background: #020712dc;
+  backdrop-filter: blur(5px);
+}
+
+dialog h2 {
+  margin: 0 0 10px;
+  font-size: 24px;
+}
+
+dialog p {
   color: var(--cinza);
-  font-size: 12px;
-  margin: 15px 0 25px;
+  font-size: 14px;
+  margin-bottom: 22px;
 }
 
-.privacy input {
-  width: auto;
-  margin-top: 4px;
+.fechar {
+  float: right;
+  color: #b3c8e9;
+  border: none;
+  background: transparent;
+  font-size: 28px;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
 }
 
-.submit-btn { width: 100%; }
-
-#status {
+.erro {
+  color: #ff9292;
+  font-size: 14px;
   text-align: center;
-  margin-top: 15px;
-  color: #ffb3b3;
+  margin-top: 12px;
 }
 
-#sucesso {
-  display: none;
+.login-icon {
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #163967;
+  border-radius: 16px;
+  color: #65aaff;
+  margin-bottom: 20px;
+}
+
+.analise {
   text-align: center;
-  padding: 55px 15px;
+  padding-top: 15px;
 }
 
-.check {
-  width: 75px;
-  height: 75px;
-  background: #0d493a;
-  color: #5ff2b2;
+.spinner {
+  width: 65px;
+  height: 65px;
+  border: 5px solid #243b5d;
+  border-top-color: #398cff;
   border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-size: 40px;
-  margin: 0 auto 20px;
+  animation: girar 1s linear infinite;
+  margin: 20px auto;
 }
 
-#sucesso p { color: var(--cinza); }
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.timer {
+  background: #081426;
+  border: 1px solid #2c4a72;
+  border-radius: 14px;
+  padding: 20px 5px;
+  font-size: clamp(31px, 10vw, 46px);
+  font-family: monospace;
+  font-weight: bold;
+  color: #65aaff;
+  margin: 20px 0 8px;
+}
+
+.timer-labels {
+  display: flex;
+  justify-content: space-around;
+  color: var(--cinza);
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background: #263b59;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 25px 0;
+}
+
+.progress {
+  height: 100%;
+  width: 0%;
+  background: #398cff;
+  transition: width 1s;
+}
+
+.demo {
+  display: inline-block;
+  background: #18375e;
+  color: #a4ccff;
+  font-size: 11px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+}
 
 footer {
-  border-top: 1px solid var(--borda);
-  padding: 30px 20px;
+  padding: 35px 20px;
   text-align: center;
   color: var(--cinza);
-  font-size: 12px;
+  border-top: 1px solid var(--borda);
+  font-size: 13px;
+  margin-top: 50px;
 }
 
-@media (max-width: 700px) {
-  header { padding: 18px 5%; }
-  .tag { display: none; }
-  .hero { padding: 65px 20px; }
-  .cards, .grid { grid-template-columns: 1fr; }
-  .form-box { padding: 22px; }
-  .container { padding: 45px 16px; }
+[hidden] {
+  display: none !important;
 }
-.acoesFornecedor {display:inline-grid;grid-template-columns:minmax(0,1fr);max-width:100%;gap:12px;vertical-align:top}
-#abrirAcesso {margin-top:0;background:transparent;border:1px solid #438fff;padding:11px 18px;color:#dbeaff}
-#abrirAcesso:hover {background:#18345a}
-#acesso {background:var(--card);color:var(--texto);border:1px solid var(--borda);border-radius:18px;width:min(420px,92vw);padding:28px;box-shadow:0 20px 80px #0007}
-#acesso::backdrop {background:#030914cc}
-#acesso h2 {margin:0 0 8px;font-size:23px}
-#acesso p {color:var(--cinza);font-size:14px;margin:0 0 20px}
-#acesso button {cursor:pointer}
-#acesso .simples {background:none;color:#9fcaff;border:0;padding:8px 0;font-size:15px}
-#acesso #fecharAcesso {float:right;font-size:26px;padding:0 4px}
-#acesso input {font-size:16px;width:100%}
-#acesso .btn {width:100%;margin-top:20px}
-#acesso #avisoAcesso {margin:14px 0 0}
-#analise {text-align:center;padding-top:14px}
-#analise small {color:#a7cdff;letter-spacing:1px}
-#relogio {font: bold clamp(29px,9vw,46px) monospace;color:#fff;background:#091427;border:1px solid var(--borda);border-radius:12px;padding:14px 0;margin:12px 0}
-#analise progress {width:100%;accent-color:#408fff;margin-bottom:15px;height:7px}
-#acesso #avisoAcesso {color:#ffbcbc}
-#etapasAcesso[hidden],#analise[hidden]{display:none}
 
-  </style>
+@media (max-width: 720px) {
+  .cards,
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tag {
+    display: none;
+  }
+
+  header {
+    justify-content: center;
+  }
+
+  .hero {
+    padding: 60px 20px;
+  }
+
+  .form-box {
+    padding: 22px;
+  }
+
+  dialog {
+    padding: 24px;
+  }
+
+  .section-title {
+    font-size: 25px;
+  }
+}
+</style>
 </head>
 
 <body>
-  <header>
-    <div class="logo">PORTAL <span>FORNECEDORES</span></div>
-    <div class="tag">CADASTRO CORPORATIVO DE PARCEIROS</div>
-  </header>
-  <dialog id="acesso" aria-labelledby="tituloAcesso">
-    <button type="button" id="fecharAcesso" class="simples" aria-label="Fechar">×</button>
-    <h2 id="tituloAcesso">Acesso do fornecedor</h2>
-    <form id="etapasAcesso" autocomplete="off" method="dialog">
-      <div id="etapaTelefone">
-        <p>Simulação de acesso com celular e código da empresa.</p>
-        <label for="telefoneAcesso">Celular com DDD</label>
-        <input id="telefoneAcesso" type="tel" placeholder="(11) 99999-9999" required maxlength="20" autofocus>
-      </div>
-      <div id="etapaCodigo" style="margin-top:16px">
-        <label for="codigoFornecedor">Código de fornecedor</label>
-        <input id="codigoFornecedor" type="text" inputmode="numeric" pattern="[0-9]{6}" autocomplete="off" placeholder="6 dígitos" maxlength="6" required>
-      </div>
-      <button type="submit" class="btn" id="seguirAcesso">Entrar</button>
-      <p role="status" id="avisoAcesso"></p>
-    </form>
-    <div id="analise" hidden>
-      <small>SIMULAÇÃO LOCAL</small>
-      <h3 id="estadoAnalise" role="status"></h3>
-      <div id="relogio" role="timer" aria-label="Tempo restante em horas, minutos e segundos"></div>
-      <progress id="progressoAnalise" max="172800" aria-label="Tempo decorrido"></progress>
-      <p>Prazo de verificação de 48 horas. Esta demonstração não envia dados para análise.</p>
-      <button id="sairAnalise" class="btn" type="button">Fechar</button>
+
+<header>
+  <div class="logo">
+    PORTAL <span>FORNECEDORES</span>
+  </div>
+  <div class="tag">
+    CADASTRO CORPORATIVO DE PARCEIROS
+  </div>
+</header>
+
+<section class="hero">
+
+  <div class="pill">
+    OPORTUNIDADES DE PARCERIA
+  </div>
+
+  <h1>
+    Sua empresa pode fazer parte da
+    <span>nossa rede de fornecedores.</span>
+  </h1>
+
+  <p>
+    Estamos ampliando nossa base de empresas parceiras
+    para o fornecimento de produtos e prestação de
+    serviços em diferentes áreas de atuação.
+  </p>
+
+  <div class="acoes">
+
+    <a href="#cadastro" class="btn">
+      CADASTRAR MINHA EMPRESA
+    </a>
+
+    <button
+      type="button"
+      class="btn btn-secundario"
+      onclick="abrirLogin()">
+      JÁ SOU FORNECEDOR
+    </button>
+
+  </div>
+
+</section>
+
+<dialog id="loginModal" aria-labelledby="tituloLogin">
+
+  <button
+    class="fechar"
+    type="button"
+    aria-label="Fechar"
+    onclick="fecharLogin()">
+    &times;
+  </button>
+
+  <div id="areaLogin">
+
+    <div class="login-icon">
+      <svg
+        width="30"
+        height="30"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8">
+        <circle cx="12" cy="8" r="4"/>
+        <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+      </svg>
     </div>
-  </dialog>
 
-  <section class="hero">
-    <div class="pill">OPORTUNIDADES DE PARCERIA</div>
+    <h2 id="tituloLogin">
+      Área do fornecedor
+    </h2>
 
-<h1>
-  Sua empresa pode fazer parte da
-  <span>nossa rede de fornecedores.</span>
-</h1>
-
-<p>
-  Estamos ampliando nossa base de empresas parceiras
-  para o fornecimento de produtos e prestação de
-  serviços em diferentes áreas de atuação.
-</p>
-
-<div class="acoesFornecedor">
-<a href="#cadastro" class="btn">
-  CADASTRAR MINHA EMPRESA
-</a>
-<button type="button" id="abrirAcesso" class="btn" aria-haspopup="dialog">Já sou fornecedor</button>
-</div>
-
-  </section>
-  <script>
-  (() => {
-    const el = id => document.getElementById(id);
-    const modal = el('acesso'), tel = el('telefoneAcesso'), codigo = el('codigoFornecedor');
-    const chave = 'portal.fornecedor.prazo.v1';
-    let prazo = 0, intervalo;
-    try { prazo = Number(localStorage.getItem(chave)); } catch {}
-    function atualizar() {
-      const segundos = Math.max(0, Math.ceil((prazo - Date.now()) / 1000));
-      el('relogio').textContent = [Math.floor(segundos/3600),Math.floor(segundos/60)%60,segundos%60]
-        .map(n => String(n).padStart(2,'0')).join(':');
-      el('progressoAnalise').value = 172800 - segundos;
-      const estado = segundos ? 'Verificação em análise' : 'Prazo encerrado';
-      if (el('estadoAnalise').textContent !== estado) el('estadoAnalise').textContent = estado;
-      if (!segundos) clearInterval(intervalo);
-    }
-    function mostrarAnalise() {
-      if (!Number.isFinite(prazo) || prazo <= 0) {
-        prazo = Date.now() + 172800000;
-        try { localStorage.setItem(chave, String(prazo)); } catch {}
-      }
-      tel.value = codigo.value = '';
-      el('etapasAcesso').hidden = true;
-      el('analise').hidden = false;
-      el('tituloAcesso').textContent = 'Área do fornecedor';
-      clearInterval(intervalo);
-      intervalo = setInterval(atualizar,1000);
-      atualizar();
-      el('sairAnalise').focus();
-    }
-    el('sairAnalise').onclick = () => modal.close();
-    codigo.oninput = () => el('avisoAcesso').textContent = '';
-    el('abrirAcesso').onclick = () => modal.showModal();
-    el('fecharAcesso').onclick = () => modal.close();
-    modal.onclose = () => {
-      clearInterval(intervalo);
-      el('analise').hidden = true;
-      el('etapasAcesso').hidden = false;
-      el('tituloAcesso').textContent = 'Acesso do fornecedor';
-      tel.value = ''; tel.setCustomValidity(''); codigo.value = ''; el('avisoAcesso').textContent = ''; };
-    tel.oninput = () => tel.setCustomValidity('');
-    el('etapasAcesso').onsubmit = event => {
-      event.preventDefault();
-      const numero = tel.value.replace(/[() .-]/g, '');
-      if (!/^(?:[+]?55)?[1-9][0-9]9[0-9]{8}$/.test(numero)) {
-        tel.setCustomValidity('Informe um celular válido com DDD.');
-        tel.reportValidity();
-        return;
-      }
-      if (codigo.value !== '019283') {
-        el('avisoAcesso').textContent = 'Código incorreto. Tente novamente.';
-        codigo.select();
-        return;
-      }
-      mostrarAnalise();
-    };
-  })();
-  </script>
-
-  <section class="container">
-    <h2 class="section-title">Como funciona o cadastro?</h2>
-    <p class="subtitle">
-      Um processo simples para apresentar sua empresa.
-    </p>
-
-<div class="cards">
-  <div class="card">
-    <div class="number">01</div>
-    <h3>Preencha os dados</h3>
     <p>
-      Informe os dados comerciais, bancários e os
-      contatos da sua empresa.
+      Acesso de demonstração com celular e código
+      do fornecedor.
     </p>
-  </div>
 
-  <div class="card">
-    <div class="number">02</div>
-    <h3>Informe sua atuação</h3>
-    <p>
-      Selecione o segmento e descreva os produtos
-      ou serviços oferecidos.
-    </p>
-  </div>
+    <form id="formLogin" autocomplete="off">
 
-  <div class="card">
-    <div class="number">03</div>
-    <h3>Conclua o cadastro</h3>
-    <p>
-      Anexe um documento da empresa e envie as
-      informações para avaliação.
-    </p>
-  </div>
-</div>
+      <div class="field">
 
-  </section>
+        <label for="celular">
+          Celular
+        </label>
 
-  <section class="container" id="cadastro">
-    <div class="form-box">
-      <div id="area-formulario">
-        <h2>Cadastro de Fornecedores</h2>
-        <p class="form-intro">
-          Preencha os campos abaixo para registrar
-          sua empresa em nossa base de fornecedores.
-        </p>
+        <input
+          type="tel"
+          id="celular"
+          placeholder="Digite seu celular"
+          required>
 
-    <form id="formulario">
-      <div class="grid">
-        <div class="field">
-          <label>Nome da empresa <span class="required">*</span></label>
-          <input name="empresa" required
-            placeholder="Razão social ou nome fantasia">
-        </div>
-
-        <div class="field">
-          <label>CNPJ / NIF</label>
-          <input name="documento"
-            placeholder="Documento da empresa">
-        </div>
-
-        <div class="field">
-          <label>Nome do responsável <span class="required">*</span></label>
-          <input name="responsavel" required
-            placeholder="Nome completo">
-        </div>
-
-        <div class="field">
-          <label>Telefone de contato <span class="required">*</span></label>
-          <input name="telefone" type="tel" required
-            placeholder="DDD / código do país + número">
-        </div>
-
-        <div class="field">
-          <label>E-mail comercial <span class="required">*</span></label>
-          <input name="email" type="email" required
-            placeholder="empresa@exemplo.com">
-        </div>
-
-        <div class="field">
-          <label>País <span class="required">*</span></label>
-          <select name="pais" required>
-            <option value="">Selecione</option>
-            <option>Brasil</option>
-            <option>Angola</option>
-            <option>Portugal</option>
-            <option>Outro</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label>Cidade <span class="required">*</span></label>
-          <input name="cidade" required
-            placeholder="Cidade de atuação">
-        </div>
-
-        <div class="field">
-          <label>Estado / Província</label>
-          <input name="regiao"
-            placeholder="Estado ou província">
-        </div>
       </div>
 
       <div class="field">
-        <label>Tipo de empresa <span class="required">*</span></label>
-        <select name="tipo_empresa" id="tipo" required>
-          <option value="">Selecione o ramo de atuação</option>
-          <option>Construção civil e engenharia</option>
-          <option>Materiais de construção</option>
-          <option>Alimentação e refeições</option>
-          <option>Transporte e logística</option>
-          <option>Máquinas e equipamentos</option>
-          <option>Locação de equipamentos</option>
-          <option>Limpeza e conservação</option>
-          <option>Segurança e vigilância</option>
-          <option>Tecnologia e informática</option>
-          <option>Serviços elétricos</option>
-          <option>Serviços hidráulicos</option>
-          <option>Manutenção e reparos</option>
-          <option>Móveis e escritório</option>
-          <option>Uniformes e EPIs</option>
-          <option>Consultoria e serviços técnicos</option>
-          <option>Recursos humanos</option>
-          <option>Comércio e distribuição</option>
-          <option>Outros</option>
-        </select>
+
+        <label for="codigo">
+          Código do fornecedor
+        </label>
+
+        <input
+          type="text"
+          id="codigo"
+          inputmode="numeric"
+          placeholder="Digite seu código"
+          autocomplete="off"
+          required>
+
       </div>
 
-      <div class="field" id="outro-campo" hidden>
-        <label>Informe o tipo de empresa</label>
-        <input id="outro-tipo" name="outro_tipo"
-          placeholder="Descreva o ramo da empresa">
-      </div>
-
-      <div class="field">
-        <label>Produtos ou serviços oferecidos <span class="required">*</span></label>
-        <textarea name="servicos" required
-          placeholder="Descreva detalhadamente o que sua empresa fornece ou quais serviços presta."></textarea>
-      </div>
-
-      <div class="field">
-        <label>Área de atendimento</label>
-        <input name="area_atendimento"
-          placeholder="Cidades, estados ou regiões atendidas">
-      </div>
-
-      <div class="field">
-        <label>Site ou rede social da empresa</label>
-        <input name="site"
-          placeholder="https://">
-      </div>
-
-      <h3 class="bloco">Dados bancários</h3>
-      <p class="hint">
-        Informe uma conta em nome da empresa. Nunca informe
-        senha, token ou código de acesso.
-      </p>
-
-      <div class="grid">
-        <div class="field">
-          <label>Banco <span class="required">*</span></label>
-          <input name="banco" required
-            placeholder="Nome ou código do banco">
-        </div>
-
-        <div class="field">
-          <label>Tipo de conta <span class="required">*</span></label>
-          <select name="tipo_conta" required>
-            <option value="">Selecione</option>
-            <option>Conta corrente</option>
-            <option>Conta poupança</option>
-            <option>Conta de pagamento</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label>Agência <span class="required">*</span></label>
-          <input name="agencia" required inputmode="numeric"
-            placeholder="Número da agência">
-        </div>
-
-        <div class="field">
-          <label>Conta <span class="required">*</span></label>
-          <input name="conta" required inputmode="numeric"
-            placeholder="Número da conta com dígito">
-        </div>
-      </div>
-
-      <h3 class="bloco">Documento da empresa</h3>
-      <p class="hint">
-        Anexe um documento que comprove a empresa, como cartão
-        CNPJ ou contrato social. Aceitamos PDF, JPG ou PNG de
-        até 5 MB.
-      </p>
-
-      <div class="field">
-        <label>Documento <span class="required">*</span></label>
-        <input type="file" name="anexo_documento" id="anexo"
-          accept=".pdf,.jpg,.jpeg,.png" required>
-      </div>
-
-      <label class="privacy">
-        <input type="checkbox" name="consentimento"
-          value="Sim" required>
-        <span>
-          Autorizo o tratamento dos dados informados
-          para análise do cadastro e contato sobre
-          oportunidades comerciais, conforme a
-          legislação de proteção de dados aplicável.
-        </span>
-      </label>
-
-      <button type="submit" class="btn submit-btn"
-        id="enviar">
-        FINALIZAR CADASTRO
+      <button type="submit" class="btn">
+        ENTRAR
       </button>
 
-      <div id="status" role="alert"></div>
+      <div
+        id="erroLogin"
+        class="erro"
+        role="alert">
+      </div>
+
     </form>
+
   </div>
 
-  <div id="sucesso" role="status">
-    <div class="check">✓</div>
-    <h2>Cadastro concluído!</h2>
+  <div id="areaAnalise" class="analise" hidden>
+
+    <span class="demo">
+      SIMULAÇÃO LOCAL
+    </span>
+
+    <div class="spinner" id="spinner"></div>
+
+    <h2 id="tituloAnalise">
+      Verificação em análise
+    </h2>
+
     <p>
-      As informações da sua empresa foram recebidas
-      com sucesso.
+      Prazo estimado de 48 horas para
+      a conclusão da verificação.
     </p>
-    <p>
-      <strong>Seu cadastro está em análise.</strong>
-      Nossa equipe avaliará os dados e entrará em
-      contato caso surjam oportunidades de fornecimento
-      e prestação de serviços.
+
+    <div
+      class="timer"
+      id="timer"
+      role="timer">
+      48:00:00
+    </div>
+
+    <div class="timer-labels">
+      <span>HORAS</span>
+      <span>MINUTOS</span>
+      <span>SEGUNDOS</span>
+    </div>
+
+    <div class="progress-bar">
+      <div class="progress" id="progresso"></div>
+    </div>
+
+    <p id="mensagemAnalise">
+      Esta demonstração não realiza uma análise real
+      nem envia informações para um servidor.
     </p>
-    <button class="btn" onclick="novoCadastro()">
-      REALIZAR OUTRO CADASTRO
+
+    <button
+      type="button"
+      class="btn"
+      onclick="fecharLogin()">
+      FECHAR
     </button>
+
   </div>
-</div>
 
-  </section>
+</dialog>
 
-  <footer>
-    Portal de Fornecedores | Cadastro Corporativo<br>
-    O cadastro não garante contratação ou aprovação.
-  </footer>
+<section class="container">
 
-  <script>
-    // SUBSTITUA PELO SEU ENDPOINT DO FORMSPREE
-    const ENDPOINT = "https://formspree.io/f/SEU_ID_AQUI";
-    const TAMANHO_MAXIMO = 5 * 1024 * 1024; // 5 MB
+  <h2 class="section-title">
+    Como funciona o cadastro?
+  </h2>
 
-    const formulario = document.getElementById("formulario");
-    const tipo = document.getElementById("tipo");
-    const outroCampo = document.getElementById("outro-campo");
-    const outroTipo = document.getElementById("outro-tipo");
-    const anexo = document.getElementById("anexo");
-    const botao = document.getElementById("enviar");
-    const status = document.getElementById("status");
+  <p class="subtitle">
+    Um processo simples para apresentar sua empresa.
+  </p>
 
-    tipo.addEventListener("change", () => {
-      const outro = tipo.value === "Outros";
-      outroCampo.hidden = !outro;
-      outroTipo.required = outro;
-      if (!outro) outroTipo.value = "";
-    });
+  <div class="cards">
 
-    anexo.addEventListener("change", () => {
-      const arquivo = anexo.files[0];
-      if (arquivo && arquivo.size > TAMANHO_MAXIMO) {
-        anexo.value = "";
-        status.textContent =
-          "O documento é maior que 5 MB. Escolha um arquivo menor.";
-      } else {
-        status.textContent = "";
-      }
-    });
+    <div class="card">
+      <div class="number">01</div>
+      <h3>Preencha os dados</h3>
+      <p>
+        Informe os dados comerciais e os contatos
+        da sua empresa.
+      </p>
+    </div>
 
-    formulario.addEventListener("submit", async (evento) => {
-      evento.preventDefault();
+    <div class="card">
+      <div class="number">02</div>
+      <h3>Informe sua atuação</h3>
+      <p>
+        Selecione o segmento e descreva os produtos
+        ou serviços oferecidos.
+      </p>
+    </div>
 
-      if (!formulario.reportValidity()) return;
+    <div class="card">
+      <div class="number">03</div>
+      <h3>Conclua o cadastro</h3>
+      <p>
+        Confira as informações preenchidas
+        e finalize a simulação.
+      </p>
+    </div>
 
-      if (ENDPOINT.includes("SEU_ID_AQUI")) {
-        mostrarConclusao();
-        return;
-      }
+  </div>
 
-      botao.disabled = true;
-      botao.textContent = "ENVIANDO CADASTRO...";
-      status.textContent = "";
+</section>
 
-      try {
-        const resposta = await fetch(ENDPOINT, {
-          method: "POST",
-          body: new FormData(formulario),
-          headers: {
-            "Accept": "application/json"
-          }
-        });
+<section class="container" id="cadastro">
 
-        if (!resposta.ok) {
-          throw new Error("Falha no recebimento");
-        }
+  <div class="form-box">
 
-        mostrarConclusao();
+    <div id="areaFormulario">
 
-      } catch (erro) {
-        status.textContent =
-          "Não foi possível concluir o cadastro. Tente novamente.";
-      } finally {
-        botao.disabled = false;
-        botao.textContent = "FINALIZAR CADASTRO";
-      }
-    });
+      <h2>Cadastro de Fornecedores</h2>
 
-    function mostrarConclusao() {
-      document.getElementById("area-formulario").style.display = "none";
-      document.getElementById("sucesso").style.display = "block";
-      document.getElementById("cadastro").scrollIntoView({
-        behavior: "smooth"
-      });
+      <p class="form-intro">
+        Demonstração do formulário de cadastro.
+        Utilize dados fictícios para testar.
+      </p>
+
+      <form id="formulario" autocomplete="off">
+
+        <div class="grid">
+
+          <div class="field">
+            <label>
+              Nome da empresa
+              <span class="required">*</span>
+            </label>
+            <input
+              required
+              placeholder="Razão social ou nome fantasia">
+          </div>
+
+          <div class="field">
+            <label>CNPJ / NIF</label>
+            <input placeholder="Documento da empresa">
+          </div>
+
+          <div class="field">
+            <label>
+              Nome do responsável
+              <span class="required">*</span>
+            </label>
+            <input required placeholder="Nome completo">
+          </div>
+
+          <div class="field">
+            <label>
+              Telefone de contato
+              <span class="required">*</span>
+            </label>
+            <input
+              type="tel"
+              required
+              placeholder="Digite seu telefone">
+          </div>
+
+          <div class="field">
+            <label>
+              E-mail comercial
+              <span class="required">*</span>
+            </label>
+            <input
+              type="email"
+              required
+              placeholder="empresa@exemplo.com">
+          </div>
+
+          <div class="field">
+            <label>
+              País
+              <span class="required">*</span>
+            </label>
+
+            <select required>
+              <option value="">Selecione</option>
+              <option>Brasil</option>
+              <option>Angola</option>
+              <option>Portugal</option>
+              <option>Outro</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>
+              Cidade
+              <span class="required">*</span>
+            </label>
+            <input required placeholder="Cidade de atuação">
+          </div>
+
+          <div class="field">
+            <label>Estado / Província</label>
+            <input placeholder="Estado ou província">
+          </div>
+
+        </div>
+
+        <div class="field">
+
+          <label>
+            Tipo de empresa
+            <span class="required">*</span>
+          </label>
+
+          <select id="tipoEmpresa" required>
+            <option value="">Selecione o ramo de atuação</option>
+            <option>Construção civil e engenharia</option>
+            <option>Materiais de construção</option>
+            <option>Alimentação e refeições</option>
+            <option>Transporte e logística</option>
+            <option>Máquinas e equipamentos</option>
+            <option>Locação de equipamentos</option>
+            <option>Limpeza e conservação</option>
+            <option>Segurança e vigilância</option>
+            <option>Tecnologia e informática</option>
+            <option>Serviços elétricos</option>
+            <option>Serviços hidráulicos</option>
+            <option>Manutenção e reparos</option>
+            <option>Móveis e escritório</option>
+            <option>Uniformes e EPIs</option>
+            <option>Consultoria e serviços técnicos</option>
+            <option>Recursos humanos</option>
+            <option>Comércio e distribuição</option>
+            <option>Outros</option>
+          </select>
+
+        </div>
+
+        <div class="field" id="campoOutro" hidden>
+          <label>Informe o tipo de empresa</label>
+          <input
+            id="outroTipo"
+            placeholder="Descreva o ramo da empresa">
+        </div>
+
+        <div class="field">
+
+          <label>
+            Produtos ou serviços oferecidos
+            <span class="required">*</span>
+          </label>
+
+          <textarea
+            required
+            placeholder="Descreva os produtos ou serviços oferecidos pela empresa."></textarea>
+
+        </div>
+
+        <div class="field">
+          <label>Área de atendimento</label>
+          <input
+            placeholder="Cidades, estados ou regiões atendidas">
+        </div>
+
+        <div class="field">
+          <label>Site ou rede social da empresa</label>
+          <input placeholder="https://">
+        </div>
+
+        <button type="submit" class="btn">
+          FINALIZAR CADASTRO
+        </button>
+
+      </form>
+
+    </div>
+
+    <div id="sucesso" hidden>
+
+      <h2>Simulação concluída!</h2>
+
+      <p>
+        O formulário foi preenchido corretamente.
+        Nenhuma informação foi enviada ou armazenada.
+      </p>
+
+      <button
+        class="btn"
+        type="button"
+        onclick="novoCadastro()">
+        REALIZAR OUTRO CADASTRO
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+<footer>
+  Portal de Fornecedores | Cadastro Corporativo
+  <br>
+  Versão de demonstração
+</footer>
+
+<script>
+
+const CODIGO_CORRETO = "019283";
+
+const DURACAO = 48 * 60 * 60 * 1000;
+
+const CHAVE_TIMER = "portal_fornecedor_timer_48h";
+
+const modal = document.getElementById("loginModal");
+
+const areaLogin = document.getElementById("areaLogin");
+
+const areaAnalise = document.getElementById("areaAnalise");
+
+let intervalo = null;
+
+let prazoLocal = 0;
+
+function abrirLogin() {
+
+  areaLogin.hidden = false;
+
+  areaAnalise.hidden = true;
+
+  document.getElementById("erroLogin").textContent = "";
+
+  modal.setAttribute("aria-labelledby", "tituloLogin");
+
+  modal.showModal();
+
+  document.getElementById("celular").focus();
+
+}
+
+function fecharLogin() {
+
+  modal.close();
+
+}
+
+modal.addEventListener("close", function() {
+
+  clearInterval(intervalo);
+
+  document.getElementById("formLogin").reset();
+
+  document.getElementById("erroLogin").textContent = "";
+
+});
+
+document.getElementById("formLogin")
+.addEventListener("submit", function(evento) {
+
+  evento.preventDefault();
+
+  const celular = document
+    .getElementById("celular").value.trim();
+
+  const codigo = document
+    .getElementById("codigo").value.trim();
+
+  const erro = document.getElementById("erroLogin");
+
+  erro.textContent = "";
+
+  if (!celular) {
+
+    erro.textContent = "Digite seu celular.";
+
+    return;
+
+  }
+
+  if (codigo !== CODIGO_CORRETO) {
+
+    erro.textContent = "Código incorreto. Tente novamente.";
+
+    return;
+
+  }
+
+  areaLogin.hidden = true;
+
+  areaAnalise.hidden = false;
+
+  modal.setAttribute("aria-labelledby", "tituloAnalise");
+
+  document.getElementById("formLogin").reset();
+
+  iniciarTimer();
+
+});
+
+function iniciarTimer() {
+
+  let prazo = prazoLocal;
+
+  try {
+
+    prazo = Number(localStorage.getItem(CHAVE_TIMER));
+
+  } catch (erro) {
+
+    prazo = prazoLocal;
+
+  }
+
+  if (!Number.isFinite(prazo) || prazo <= 0) {
+
+    prazo = Date.now() + DURACAO;
+
+    try {
+
+      localStorage.setItem(CHAVE_TIMER, String(prazo));
+
+    } catch (erro) {
+
+      // Mantém o prazo durante esta sessão.
+
     }
 
-    function novoCadastro() {
-      formulario.reset();
-      outroCampo.hidden = true;
-      outroTipo.required = false;
-      status.textContent = "";
+  }
 
-      document.getElementById("sucesso").style.display = "none";
-      document.getElementById("area-formulario").style.display = "block";
+  prazoLocal = prazo;
+
+  clearInterval(intervalo);
+
+  function atualizarTimer() {
+
+    const restante = Math.max(0, prazo - Date.now());
+
+    const totalSegundos = Math.ceil(restante / 1000);
+
+    const horas = Math.floor(totalSegundos / 3600);
+
+    const minutos = Math.floor(
+      (totalSegundos % 3600) / 60
+    );
+
+    const segundos = totalSegundos % 60;
+
+    const formato = numero =>
+      String(numero).padStart(2, "0");
+
+    document.getElementById("timer").textContent =
+      formato(horas) + ":" +
+      formato(minutos) + ":" +
+      formato(segundos);
+
+    const percentual = Math.min(
+      100,
+      Math.max(0, ((DURACAO - restante) / DURACAO) * 100)
+    );
+
+    document.getElementById("progresso").style.width =
+      percentual + "%";
+
+    if (restante <= 0) {
+
+      clearInterval(intervalo);
+
+      document.getElementById("spinner").hidden = true;
+
+      document.getElementById("tituloAnalise")
+        .textContent = "Prazo encerrado";
+
+      document.getElementById("mensagemAnalise")
+        .textContent = "A simulação de 48 horas foi concluída.";
+
+    } else {
+
+      document.getElementById("spinner").hidden = false;
+
+      document.getElementById("tituloAnalise")
+        .textContent = "Verificação em análise";
+
     }
-  </script>
+
+  }
+
+  intervalo = setInterval(atualizarTimer, 1000);
+
+  atualizarTimer();
+
+}
+
+document.getElementById("tipoEmpresa")
+.addEventListener("change", function() {
+
+  const mostrar = this.value === "Outros";
+
+  document.getElementById("campoOutro").hidden = !mostrar;
+
+  document.getElementById("outroTipo").required = mostrar;
+
+});
+
+document.getElementById("formulario")
+.addEventListener("submit", function(evento) {
+
+  evento.preventDefault();
+
+  document.getElementById("areaFormulario").hidden = true;
+
+  document.getElementById("sucesso").hidden = false;
+
+  document.getElementById("cadastro").scrollIntoView({
+    behavior: "smooth"
+  });
+
+});
+
+function novoCadastro() {
+
+  document.getElementById("formulario").reset();
+
+  document.getElementById("campoOutro").hidden = true;
+
+  document.getElementById("outroTipo").required = false;
+
+  document.getElementById("areaFormulario").hidden = false;
+
+  document.getElementById("sucesso").hidden = true;
+
+}
+
+</script>
 
 </body>
 </html>
